@@ -23,7 +23,7 @@ function calc(loan,asOf=today()){
  events.sort((a,b)=>a.date.localeCompare(b.date)||a.order-b.order);
  const allocations={};
  for(const ev of events){
-   if(ev.type==='cycle') interest+=principal*.30;
+   if(ev.type==='cycle') interest+=(principal+interest)*.30;
    if(ev.type==='topup'){const a=Number(ev.item.amount);principal+=a;interest+=a*.30}
    if(ev.type==='payment'){
      const amount=Number(ev.item.amount),toInterest=Math.min(amount,interest);
